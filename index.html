@@ -2250,6 +2250,33 @@
       renderAll();
     });
   </script>
+  <!-- Tambahkan SDK Firebase -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getDatabase, ref, push, onValue, set } from "https://gstatic.com";
+
+  // GANTI BAGIAN INI DENGAN CONFIG DARI FIREBASE KAMU
+  const firebaseConfig = {
+    apiKey: "API_KEY_KAMU",
+    authDomain: "PROJECT_https://firebaseapp.com",
+    databaseURL: "URL_DATABASE_KAMU",
+    projectId: "PROJECT_ID",
+    storageBucket: "PROJECT_https://appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+  };
+
+  // Inisialisasi Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Jadikan fungsi database bisa diakses oleh seluruh kode website kamu
+  window.db = db;
+  window.dbRef = ref;
+  window.dbPush = push;
+  window.dbOnValue = onValue;
+  window.dbSet = set;
+</script>
 </body>
 </html>
 ```
